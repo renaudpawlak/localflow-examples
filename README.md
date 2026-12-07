@@ -1,6 +1,6 @@
 # LocalFlow Examples
 
-Minimal examples showing how to embed a **metadata-driven AI assistant** in your own app using [`@localflow/core`](https://github.com/localflow-ai/localflow-core).
+Minimal examples showing how to embed a **metadata-driven AI assistant** in your own app using [`@localflow/core`](https://github.com/renaudpawlak/localflow-core).
 
 > 🚀 Live demo: [apps.localflow.fr/demo](https://apps.localflow.fr/demo/) — built from the [`demo/`](./demo/) app in this repository
 
@@ -110,13 +110,13 @@ const { answer } = await assistant.prompt('Show me the top 10 values by revenue'
 
 That's the whole integration — the assistant creates the sandboxed iframe, sets its permissions, and renders each analysis into `resultContainer` for you.
 
-> The example apps in this repository instead use the lower-level `assistant.buildSandboxDocument(formula)` to drive the iframe themselves — useful when you need fine-grained control over loading states or tabbed layouts. See the [`LocalAssistant` API reference](https://github.com/localflow-ai/localflow-core#localassistant-api-reference) for both approaches.
+> The example apps in this repository instead use the lower-level `assistant.buildSandboxDocument(formula)` to drive the iframe themselves — useful when you need fine-grained control over loading states or tabbed layouts. See the [`LocalAssistant` API reference](https://github.com/renaudpawlak/localflow-core#localassistant-api-reference) for both approaches.
 
 The key idea — **metadata-driven AI**: the LLM only ever receives metadata (schema, column names) — never your raw data. It generates executable JavaScript that runs locally in a sandboxed iframe on your full dataset. Your data never leaves the browser.
 
 ## Production use
 
-`LocalProxy` is designed for development and getting-started scenarios. For production — where you need authentication, rate limiting, encrypted BYOK keys, and team management — replace it with a [`ProxyClient`](https://github.com/localflow-ai/localflow-core) connected to a [LocalFlow proxy](https://github.com/localflow-ai/localflow-proxy) server.
+`LocalProxy` is designed for development and getting-started scenarios. For production — where you need authentication, rate limiting, encrypted BYOK keys, and team management — replace it with a [`ProxyClient`](https://github.com/renaudpawlak/localflow-core) connected to a [LocalFlow proxy](https://github.com/renaudpawlak/localflow-proxy) server.
 
 ```js
 // Production
